@@ -1,0 +1,75 @@
+Data.List   intersperse
+Функция принимает элемент и список, затем возвращает новый список, в котором указанный элемент вставлен между каждым элементом исходного списка.
+intersperse :: a -> [a] -> [a]
+ghci> intersperse 0 [1,2,3,4,5,6]
+[1,0,2,0,3,0,4,0,5,0,6]
+ghci> intersperse '.' "MONKEY"
+"M.O.N.K.E.Y"
+ghci> intersperse ',' "hello"
+"h,e,l,l,o"
+
+intersperse :: a -> [a] -> [a]
+intersperse _ [] = []
+intersperse _ [x] = [x]  // если в списке один элемент, просто возвращаем его. (так оно работает)
+intersperse sep (x:xs) = x : sep : intersperse sep xs // для списка с несколькими элементами мы рекурсивно вставляем указанный элемент между каждым из них.
+
+
+Data.Char  isDigit 
+isDigit :: Char -> Bool
+Функция принимает символ типа Char и возвращает True, если этот символ является десятичной цифрой (от '0' до '9'). 
+В противном случае функция возвращает False.
+ghci> isDigit '5'
+True
+ghci> isDigit 'a'
+False
+ghci> isDigit '10'
+False
+
+isDigit :: Char -> Bool
+isDigit c = elem c ['0'..'9']
+
+
+
+Data.Map  Map.singleton
+Map.singleton :: Ord k => k -> a -> Map k a
+Функция принимает два аргумента: ключ и значение. Она возвращает словарь (Map), который содержит только одну пару, состоящую из переданного ключа и значения.
+ghci> Map.singleton 1 "one"
+fromList [(1, "one")]
+ghci> Map.singleton "name" "Alice"
+fromList [("name", "Alice")]
+ghci> Map.singleton 3 9
+fromList [(3,9)]
+
+
+mySingleton :: Ord k => k -> a -> Map.Map k a  // принимает 2 параметра, где k-упорядоченного типа, а- любой. возвращает объект типа Map.Map k а, с ключами типа k и значениями типа a.
+mySingleton key value = Map.fromList [(key, value)] // создаём словарь, используя функцию Map.fromList, которая принимает список пар. В данном случае мы передаём список, содержащий одну пару: (key, value).
+
+
+
+Data.Set    Set.size
+Set.size :: Set a -> Int
+Функция принимает множество (Set a) и возвращает целое число (Int), представляющее количество уникальных элементов в этом множестве.
+ghci> Set.size $ Set.fromList [3,4,5,3,4,5]
+3
+ghci> Set.size (Set.fromList [1, 2, 3, 4, 5])
+5
+ghci> Set.size (Set.fromList [])
+0
+
+mySetSize :: Set.Set a -> Int
+mySetSize set = length (Set.toList set) // Set.toList преобразует множество в список его уникальных элементов
+
+
+Data.Maybe   isNothing
+isNothing :: Maybe a -> Bool
+Функция isNothing проверяет, является ли значение типа Maybe равным Nothing. Она возвращает True, если переданное значение — это Nothing, и False, если это значение вида Just a.
+ghci> isNothing Nothing
+True
+ghci> isNothing (Just 5)
+False
+ghci> isNothing (Just "Hello")
+False
+
+isNothing :: Maybe a -> Bool  //Maybe a — это тип, который может содержать либо Nothing, либо Just a, где a может быть любым типом данных.
+isNothing Nothing = True
+isNothing _       = False
